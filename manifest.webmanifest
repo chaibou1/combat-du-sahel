@@ -1,0 +1,12 @@
+{
+  "name": "Combat du Sahel — Maligames",
+  "short_name": "Combat du Sahel",
+  "description": "Jeu de combat 2,5D : les légendes du Mali s'affrontent.",
+  "lang": "fr",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0d18",
+  "theme_color": "#0b0d18",
+  "icons": []
+}
