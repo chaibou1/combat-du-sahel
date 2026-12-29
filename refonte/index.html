@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Combat du Sahel — Refonte 3D</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div class="side left">
+    <div class="name">SOUNDIATA <span id="wins1" class="wins"></span></div>
+    <div class="bar hp"><div id="hp1"></div></div>
+    <div class="bar meter"><div id="meter1"></div></div>
+  </div>
+  <div id="timer">60</div>
+  <div class="side right">
+    <div class="name"><span id="wins2" class="wins"></span> SOUMAORO</div>
+    <div class="bar hp"><div id="hp2"></div></div>
+    <div class="bar meter"><div id="meter2"></div></div>
+  </div>
+</div>
+<div id="banner"></div>
+<div id="debug"></div>
+<div id="controls">
+  <div class="cluster">
+    <button data-action="left" aria-label="Reculer">◀</button>
+    <button data-action="right" aria-label="Avancer">▶</button>
+    <button data-action="up" aria-label="Sauter">▲</button>
+    <button data-action="block" aria-label="Garde">🛡</button>
+  </div>
+  <div class="cluster">
+    <button data-action="punch" class="atk">POING</button>
+    <button data-action="kick" class="atk">PIED</button>
+    <button data-action="special" class="atk special">SPÉCIAL</button>
+  </div>
+</div>
+<div id="title">
+  <div class="studio">MALIGAMES</div>
+  <h1>COMBAT<br>DU SAHEL</h1>
+  <p class="sub">Refonte 3D — tranche verticale<br>Soundiata contre Soumaoro à Kirina</p>
+  <button id="start" disabled>CHARGEMENT…</button>
+  <p class="keys">Clavier : ← → avancer · ↑ sauter · A poing · S pied · D spécial · F garde</p>
+</div>
+<div id="victory">
+  <h2 id="victory-name">VICTOIRE</h2>
+  <button id="rematch">REVANCHE</button>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
