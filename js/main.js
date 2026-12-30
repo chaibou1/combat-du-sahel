@@ -32,7 +32,7 @@ const arcadeWins = Number(localStorage.getItem('cds-arcade') || '0');
 
 // Instances typographie cinétique
 const announcer = new KineticAnnouncer($('#announce'));
-const specBanner = new KineticSpecialBanner($('#special-banner'), $('#special-img'), $('#special-name'), $('#special-move'));
+const specBanner = new KineticSpecialBanner($('#special-banner'), $('#special-img'));
 const floatTexts = new FloatingTextPool($('#fx-text-layer'), 14);
 const comboP1 = new KineticCombo($('#combo-p1'));
 const comboP2 = new KineticCombo($('#combo-p2'));

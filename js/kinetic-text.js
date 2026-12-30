@@ -92,11 +92,9 @@ export class KineticAnnouncer {
 }
 
 export class KineticSpecialBanner {
-  constructor(el, imgEl, nameEl, moveEl) {
+  constructor(el, imgEl) {
     this.el = el;
     this.imgEl = imgEl;
-    this.nameEl = nameEl;
-    this.moveEl = moveEl;
     this.timer = null;
   }
   show(def, imgSrc) {
@@ -104,8 +102,6 @@ export class KineticSpecialBanner {
     clearTimeout(this.timer);
     this.el.style.setProperty('--accent', def.colorHex || '#f5c542');
     this.imgEl.src = imgSrc;
-    this.nameEl.textContent = def.name;
-    splitLetters(this.moveEl, def.special, 'k-spec-char');
     this.el.classList.remove('show', 'leaving');
     void this.el.offsetWidth;
     this.el.classList.add('show');

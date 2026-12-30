@@ -258,9 +258,6 @@ button{font-family:inherit;cursor:pointer}
 }
 @keyframes specBannerOut{to{transform:translateX(110%) skewX(-12deg);opacity:0}}
 #special-banner img{height:clamp(68px,15vh,126px);object-fit:contain;transform:skewX(6deg)}
-.special-text{transform:skewX(6deg)}
-#special-banner strong{display:block;font-size:clamp(20px,4.8vw,36px);letter-spacing:.06em;color:#fff}
-#special-banner span{display:block;color:var(--accent,var(--gold));font-size:clamp(14px,3.2vw,22px);letter-spacing:.14em;font-weight:900}
 .k-spec-char{display:inline-block;animation:specCharIn .35s calc(var(--i) * 24ms) cubic-bezier(.2,1.6,.4,1) both}
 @keyframes specCharIn{from{opacity:0;transform:translateX(26px) scale(1.4)}to{opacity:1;transform:none}}
 
