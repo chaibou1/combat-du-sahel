@@ -10,7 +10,7 @@ import {
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const settings = Object.assign(
-  { sound: true, music: true, vibrate: true, difficulty: 'normal', roundTime: 60 },
+  { sound: true, music: true, vibrate: true, eco: false, reduced: false, difficulty: 'normal', roundTime: 60 },
   JSON.parse(localStorage.getItem('cds-settings') || '{}')
 );
 const saveSettings = () => localStorage.setItem('cds-settings', JSON.stringify(settings));
@@ -254,6 +254,8 @@ async function startMatch(isArcadeNext = false) {
     arenaMeta: selectedArena,
     charAssets: { p1: a1, p2: a2 },
     difficulty: settings.difficulty,
+    eco: settings.eco,
+    reducedMotion: settings.reduced,
     roundTime: settings.roundTime,
     mode: gameMode,
     isBoss,
@@ -390,7 +392,7 @@ $('#btn-home').addEventListener('click', quitFight);
 
 // Paramètres
 function bindSettings() {
-  const map = [['#set-sound', 'sound'], ['#set-music', 'music'], ['#set-vibrate', 'vibrate']];
+  const map = [['#set-sound', 'sound'], ['#set-music', 'music'], ['#set-vibrate', 'vibrate'], ['#set-eco', 'eco'], ['#set-reduced', 'reduced']];
   for (const [sel, key] of map) {
     const el = $(sel);
     el.checked = settings[key];

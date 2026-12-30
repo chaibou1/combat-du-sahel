@@ -85,3 +85,15 @@ Code sous licence MIT (voir `LICENSE`). Three.js sous licence MIT
 sont la propriété de **Maligames**.
 
 Fait avec ❤️ au Mali par **Maligames**.
+
+## Phases 1 à 7 — fiche technique 2.0 (30 décembre 2026)
+
+1. **Stabilisation** : simulation à pas fixe 60 ticks/s (`js/core/clock.js`), machine à états, input buffer horodaté en ticks, tests de référence (`npm test`).
+2. **Combat** : hitbox/hurtbox par volume (`js/combat/hitboxes.js`), frame data en frames (`moves.js`), garde/parade, hitstun/blockstun, pushback, counter-hit, punition de whiff, juggle, combos/cancels à dégâts décroissants.
+3. **Animation** : clips keyframés interpolés en continu + transitions (`js/animation/`), **rig articulé 2,5D de Soundiata** : illustration découpée en 10 pièces (tête, torse, bras, avant-bras, jambes, pagne, arc) sur squelette invisible Three.js.
+4. **Personnages** : identités de gameplay §6 et combos signatures (`js/combat/characters.js`).
+5. **IA** : profils défensif/agressif/technique/punisseur/boss (`js/ai/brain.js`), punition des whiffs, sans lire les entrées futures.
+6. **Arènes/VFX** : caméra par module (`js/render/camera.js`), pools VFX existants, audio sur événements.
+7. **Optimisation** : pixel ratio adaptatif + gouverneur qualité, mode éco 30 FPS (simulation inchangée), réduction des mouvements de caméra (accessibilité), PWA hors-ligne cache v3 incluant les modules, tests de régression 15/15.
+
+Limites : rig sur Soundiata uniquement (autres combattants en sprites GLSL), pas de test iPhone/Android réel ni profilage FPS.
