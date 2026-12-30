@@ -365,6 +365,7 @@ class Fighter {
 
     if (this.rig) {
       const clip = this.state === 'ko' ? 'hurt'
+        : this.state === 'special' ? 'special'
         : ['punch','punch2','finisher'].includes(this.state) ? 'punch'
         : ['kick','airKick'].includes(this.state) ? 'kick'
         : this.state === 'walk' ? 'walk' : this.state === 'hurt' ? 'hurt'

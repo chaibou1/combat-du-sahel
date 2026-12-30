@@ -30,14 +30,28 @@ export class Rig2D{
    joint.position.set(((x0+(x1-x0)*p.pivot[0])-.5)*width,(1-(y0+(y1-y0)*p.pivot[1]))*height,0);
    joint.add(mesh);this.joints[p.name]=joint;this.joints[p.name+'Mesh']=mesh;
   }
+  // Effets du spécial : anneau d'aura de charge + traînée dorée/flash au tir.
+  const ringGeo=new THREE.RingGeometry(width*.3,width*.335,40);
+  this.aura=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0xffc93c,transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+  this.aura.position.set(0,height*.52,-.05);this.aura.renderOrder=9;this.group.add(this.aura);
+  const trailGeo=new THREE.PlaneGeometry(1,.16);trailGeo.translate(.5,0,0);
+  this.trail=new THREE.Mesh(trailGeo,new THREE.MeshBasicMaterial({color:0xffd95e,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  this.trail.position.set(width*.28,height*.68,.05);this.trail.renderOrder=30;this.group.add(this.trail);
+  const flashGeo=new THREE.CircleGeometry(width*.16,24);
+  this.flashFx=new THREE.Mesh(flashGeo,new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  this.flashFx.position.set(width*.34,height*.68,.06);this.flashFx.renderOrder=31;this.group.add(this.flashFx);
   // hiérarchie : repositionner en relatif au parent
   const world={hips:new THREE.Vector3(0,height*.46,0)};
   for(const p of order){world[p.name]=this.joints[p.name].position.clone();}
   for(const p of order){const j=this.joints[p.name];j.position.sub(world[p.parent]);this.joints[p.parent].add(j);}
  }
  setPose(pose,x,y,facing,flash=0){
-  this.group.position.set(x,y+(pose.bob||0),0);this.group.scale.x=facing;
+  // lunge = transfert de poids vers l'avant (unités monde, signé par facing)
+  this.group.position.set(x+facing*(pose.lunge||0),y+(pose.bob||0),0);this.group.scale.x=facing;
   const J=this.joints;
+  // Allongement visuel du membre qui frappe : l'extension se lit loin devant le corps.
+  if(J.foreF)J.foreF.scale.set(1,pose.armStretch||1,1);
+  if(J.legF)J.legF.scale.set(1,pose.legStretch||1,1);
   if(J.torso)J.torso.rotation.z=-(pose.torso||0);
   if(J.head)J.head.rotation.z=-(pose.head||0);
   if(J.armF)J.armF.rotation.z=pose.armF||0;
@@ -47,8 +61,13 @@ export class Rig2D{
   if(J.legF)J.legF.rotation.z=pose.legF||0;
   if(J.legB)J.legB.rotation.z=pose.legB||0;
   if(J.pagne)J.pagne.rotation.z=-(pose.pagne||0);
-  if(J.bow)J.bow.rotation.z=(pose.pagne||0)*.6;
-  for(const p of RIG_PIECES){const m=J[p.name+'Mesh'];if(m)m.material.color.setScalar(1+flash*2);}
+  if(J.bow)J.bow.rotation.z=(pose.bow||0)+(pose.pagne||0)*.6;
+  // Charge du spécial : aura qui monte et pulse ; tir : traînée dorée + flash d'impact.
+  const charge=pose.charge||0,release=pose.release||0;
+  if(this.aura){this.aura.material.opacity=charge*.45;const s=.75+charge*.45;this.aura.scale.set(s,s*1.15,1);}
+  if(this.trail){this.trail.material.opacity=release*.9;this.trail.scale.set(1+release*4.2,1+release*1.6,1);}
+  if(this.flashFx){this.flashFx.material.opacity=release*.85;const s=.6+release*1.5;this.flashFx.scale.set(s,s,1);}
+  for(const p of RIG_PIECES){const m=J[p.name+'Mesh'];if(m)m.material.color.setScalar(1+flash*2+charge*.55+release*.8);}
  }
  dispose(){this.group.traverse(o=>{o.geometry?.dispose?.();o.material?.map?.dispose?.();o.material?.dispose?.();});}
 }
